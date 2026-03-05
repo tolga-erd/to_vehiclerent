@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araç Kiralama - FiveM</title>
+    <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body id="app">
+    <div class="container">
+        <div class="header">
+            <button class="close-ui-btn" onclick="closeUI()">&times;</button>
+            <h1>Araç Kiralama</h1>
+            <p>Premium araçlarımızı keşfedin ve hemen kiralayın</p>
+        </div>
+
+        <div class="vehicles-grid" id="vehiclesGrid">
+
+        </div>
+    </div>
+
+    <!-- Rental Modal -->
+    <div id="rentalModal" class="rental-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title">Araç Kiralama</h2>
+                <button class="close-btn" onclick="closeRentalModal()">&times;</button>
+            </div>
+
+            <div class="rental-options">
+                <div class="option-group">
+                    <label class="option-label">Kiralama Süresi:</label>
+                    <select id="rentalDuration" class="option-select" onchange="updateTotal()">
+                        <option value="1">1 Saat</option>
+                        <option value="3">3 Saat</option>
+                        <option value="6">6 Saat</option>
+                        <option value="12">12 Saat</option>
+                        <option value="24">24 Saat</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="rental-total">
+                <h3>Toplam Ücret: <span id="totalPrice"></span></h3>
+            </div>
+
+            <div class="rental-buttons">
+                <button class="btn btn-secondary" onclick="closeRentalModal()">İptal</button>
+                <button class="btn btn-primary" onclick="confirmRental()">Kirala</button>
+            </div>
+        </div>
+    </div>
+    <script src="./assets/scripts.js"></script>
+
+</body>
+</html>
